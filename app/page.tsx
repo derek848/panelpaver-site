@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site, repoUrl, contributors } from "@/site.config";
 import AgentChat from "@/components/AgentChat";
+import { bom, bomSystems } from "@/lib/bom";
 import { getUpdates } from "@/lib/github";
 import { designQuestions } from "@/lib/design-questions";
 
@@ -55,7 +56,7 @@ export default async function Home() {
       <section id="agent" className="agent-section">
         <h2>Ask the agent</h2>
         <p className="muted">
-          Questions about {site.name}, the codebase or how to contribute. Answers come from the project README and open issues.
+          Pick an agent: General for the project and contributing, Engineering for design questions, or Bill of materials for the parts list.
         </p>
         <AgentChat />
       </section>
@@ -86,6 +87,40 @@ export default async function Home() {
             </ul>
           </div>
         ))}
+      </div>
+
+      <h2>Bill of materials (draft)</h2>
+      <p className="muted">
+        A concept-level parts list, not a spec. Costs are TBD. Ask the Bill of materials agent about it, or suggest changes on GitHub.
+      </p>
+      <div className="bom">
+        {bomSystems.map((sys) => {
+          const items = bom.filter((b) => b.system === sys);
+          return (
+            <details key={sys}>
+              <summary>
+                <strong>{sys}</strong>
+                <span className="meta">{items.length} parts{items.some((b) => b.status === "open") ? " · has open questions" : ""}</span>
+              </summary>
+              <ul>
+                {items.map((b) => (
+                  <li key={b.part}>
+                    <div className="bom-row">
+                      <span>{b.part}</span>
+                      <span className="qty">{/^\d/.test(b.qty) ? `×${b.qty}` : `qty ${b.qty}`}</span>
+                    </div>
+                    {(b.status === "open" || b.notes) && (
+                      <div className="meta">
+                        {b.status === "open" && <span className="tag">Open</span>}
+                        {b.notes}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
       </div>
 
       <h2>Who we need</h2>
