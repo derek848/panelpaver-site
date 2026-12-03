@@ -4,6 +4,7 @@ import { getOpenIssues, getReadme } from "@/lib/github";
 import { rateLimit } from "@/lib/rate-limit";
 import { designQuestionsText } from "@/lib/design-questions";
 import { bomText } from "@/lib/bom";
+import { deckText } from "@/lib/deck";
 import { agentById, type AgentDef } from "@/lib/agents";
 
 export const runtime = "nodejs";
@@ -32,6 +33,10 @@ ${site.agentNotes}
 <open_design_questions>
 ${designQuestionsText()}
 </open_design_questions>
+
+<product_deck note="Current engineering concept deck (December 2026). Where it is more detailed than older notes, prefer the deck. It is a concept: performance is not demonstrated.">
+${deckText()}
+</product_deck>
 
 <draft_bill_of_materials>
 ${bomText()}
