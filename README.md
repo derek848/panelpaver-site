@@ -9,7 +9,7 @@ The website for PanelPaver: a Next.js site with an AI agent that answers questio
 | `site.config.ts` | **Edit this first.** Name, tagline, description, GitHub repo, notes for the agent. |
 | `app/page.tsx` | Homepage |
 | `app/agent/` + `app/api/agent/` | Chat page and the server route that calls Claude (API key stays server-side) |
-| `app/updates/` | Releases and merged PRs from GitHub, refreshed hourly, plus `/updates/rss.xml` |
+| `app/updates/` | Releases and merged PRs from GitHub, refreshed hourly, plus `/rss` |
 | `lib/github.ts` | GitHub API helpers (README, issues, releases, PRs) |
 | `lib/rate-limit.ts` | Per-IP limit on the agent (10 requests per minute) |
 
