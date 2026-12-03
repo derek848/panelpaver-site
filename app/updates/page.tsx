@@ -13,7 +13,7 @@ export default async function UpdatesPage() {
       <h1>Updates</h1>
       <p className="lede">
         Releases and merged pull requests, pulled from GitHub every hour.{" "}
-        <a href="/updates/rss.xml">Subscribe via RSS</a>.
+        <a href="/rss">Subscribe via RSS</a>.
       </p>
 
       {updates.length ? (
