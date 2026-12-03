@@ -172,3 +172,33 @@ h2 { font-size: 22px; margin: 40px 0 12px; }
 .bom li { padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
 .bom-row { display: flex; justify-content: space-between; gap: 12px; }
 .bom .qty { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Product deck */
+.deck-section { scroll-margin-top: 16px; }
+.deck { margin-top: 16px; outline: none; }
+.deck:focus-visible .deck-stage { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
+.deck-stage { position: relative; aspect-ratio: 16 / 9; background: #0f1418; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.deck-stage:fullscreen { border: 0; border-radius: 0; display: grid; place-items: center; }
+.deck-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.deck-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0;
+  background: rgba(0,0,0,0.45); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; }
+.deck-nav:hover { background: rgba(0,0,0,0.65); }
+.deck-nav:disabled { opacity: 0; pointer-events: none; }
+.deck-nav.prev { left: 10px; }
+.deck-nav.next { right: 10px; }
+.deck-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
+.deck-count { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 0; }
+.deck-title { color: var(--text); font-weight: 600; }
+.deck-actions { display: flex; gap: 8px; }
+.deck-actions button, .deck-actions a { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.deck-actions a:hover { text-decoration: none; filter: brightness(0.97); }
+.deck-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 6px; scrollbar-width: thin; }
+.deck-thumbs button { flex: none; padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; opacity: 0.6; }
+.deck-thumbs button.on { border-color: var(--accent); opacity: 1; }
+.deck-thumbs button:hover { opacity: 1; }
+.deck-thumbs img { display: block; width: 112px; height: 63px; object-fit: cover; border-radius: 4px; }
+@media (max-width: 520px) {
+  .deck-nav { width: 34px; height: 34px; font-size: 22px; }
+  .deck-thumbs img { width: 88px; height: 50px; }
+}

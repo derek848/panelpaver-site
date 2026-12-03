@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, repoUrl } from "@/site.config";
 import { contributors, contributorGroups } from "@/lib/contributors";
 import AgentChat from "@/components/AgentChat";
+import DeckViewer from "@/components/DeckViewer";
 import { bom, bomSystems } from "@/lib/bom";
 import { getUpdates } from "@/lib/github";
 import { designQuestions } from "@/lib/design-questions";
@@ -72,6 +73,12 @@ export default async function Home() {
           Pick an agent: General for the project and contributing, Engineering for design questions, or Bill of materials for the parts list.
         </p>
         <AgentChat />
+      </section>
+
+      <section id="deck" className="deck-section">
+        <h2>Product deck</h2>
+        <p className="muted">The current engineering concept, slide by slide. Use the arrows, swipe, or pick a slide below.</p>
+        <DeckViewer />
       </section>
 
       <h2>How it works</h2>
