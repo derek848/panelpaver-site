@@ -15,20 +15,6 @@ export const launch = {
   ],
 };
 
-// People who've helped shape PanelPaver. Add a LinkedIn profile URL for each.
-// Entries marked `placeholder: true` show as "open seat" cards. Replace them with real people.
-export const contributors: {
-  name: string;
-  role: string;
-  linkedin?: string;
-  placeholder?: boolean;
-}[] = [
-  { name: "Derek Chase", role: "Founder", linkedin: "" },
-  { name: "Your name here", role: "Mechanical & structures", placeholder: true },
-  { name: "Your name here", role: "Electrical & controls", placeholder: true },
-  { name: "Your name here", role: "Field crews & EPCs", placeholder: true },
-];
-
 export const site = {
   name: "PanelPaver",
   url: "https://panelpaver.com",
