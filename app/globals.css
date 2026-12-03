@@ -202,3 +202,19 @@ h2 { font-size: 22px; margin: 40px 0 12px; }
   .deck-nav { width: 34px; height: 34px; font-size: 22px; }
   .deck-thumbs img { width: 88px; height: 50px; }
 }
+
+/* Fundraising */
+.fund { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; scroll-margin-top: 16px; }
+.fund-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.fund-head h2 { margin: 0; }
+.fund-amount { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.fund-amount strong { font-size: clamp(28px, 5vw, 36px); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fund-amount span { color: var(--muted); }
+.fund-bar { height: 12px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 10px; }
+.fund-bar span { display: block; height: 100%; min-width: 0; border-radius: 999px; background: var(--accent); transition: width 0.6s ease; }
+.fund-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fund-sub { font-size: 15px; margin: 20px 0 8px; }
+.fund-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.fund-list li { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+.fund-list strong { font-size: 14px; }
+.fund-list span { font-size: 13px; color: var(--muted); }

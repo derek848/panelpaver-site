@@ -3,6 +3,7 @@ import { site, repoUrl } from "@/site.config";
 import { contributors, contributorGroups } from "@/lib/contributors";
 import AgentChat from "@/components/AgentChat";
 import DeckViewer from "@/components/DeckViewer";
+import Fundraising from "@/components/Fundraising";
 import { bom, bomSystems } from "@/lib/bom";
 import { getUpdates } from "@/lib/github";
 import { designQuestions } from "@/lib/design-questions";
@@ -48,6 +49,7 @@ export default async function Home() {
       <div className="btns">
         {repoUrl && <a className="btn primary" href={repoUrl}>Contribute on GitHub</a>}
         <a className={repoUrl ? "btn" : "btn primary"} href="#agent">Ask the agent</a>
+        <a className="btn" href="#fund">Fund the prototype</a>
         <Link className="btn" href="/updates">Latest updates</Link>
       </div>
 
@@ -66,6 +68,8 @@ export default async function Home() {
           {site.video.caption && <figcaption>{site.video.caption}</figcaption>}
         </figure>
       )}
+
+      <Fundraising />
 
       <section id="agent" className="agent-section">
         <h2>Ask the agent</h2>
