@@ -1,4 +1,34 @@
 // Everything project-specific lives here. Edit this file first.
+
+// The road to launch, shown as the status bar at the top of every page.
+// Move `current` forward as each milestone is reached (0 = first step).
+export const launch = {
+  current: 1,
+  steps: [
+    { label: "Concept", detail: "60-second concept animation shared on LinkedIn" },
+    { label: "Feedback", detail: "Collecting input from installers, engineers and EPCs" },
+    { label: "Design spec", detail: "Open spec for chassis, suspension and module handling" },
+    { label: "Company", detail: "Form the company and the founding team" },
+    { label: "Prototype", detail: "Build and test a working carrier" },
+    { label: "Field pilot", detail: "First rows installed on a live site with an EPC partner" },
+    { label: "Deploy", detail: "Robots installing modules on utility-scale sites" },
+  ],
+};
+
+// People who've helped shape PanelPaver. Add a LinkedIn profile URL for each.
+// Entries marked `placeholder: true` show as "open seat" cards. Replace them with real people.
+export const contributors: {
+  name: string;
+  role: string;
+  linkedin?: string;
+  placeholder?: boolean;
+}[] = [
+  { name: "Derek Chase", role: "Founder", linkedin: "" },
+  { name: "Your name here", role: "Mechanical & structures", placeholder: true },
+  { name: "Your name here", role: "Electrical & controls", placeholder: true },
+  { name: "Your name here", role: "Field crews & EPCs", placeholder: true },
+];
+
 export const site = {
   name: "PanelPaver",
   url: "https://panelpaver.com",
@@ -7,6 +37,11 @@ export const site = {
   description:
     "Most solar installation robots fight gravity: an arm lifts every module up and over, which adds complexity, and the machines are small for the job. PanelPaver is a concept for a four-wheel carrier that straddles the row, carries an upright pallet of modules and lowers them onto the racking one at a time. Each wheel has its own suspension, so the rig stays level on rough ground. The design is being worked out in the open, and engineers, installers and skeptics are all welcome.",
   founder: "Derek Chase",
+  // Concept video on the homepage (the ID from the YouTube link). Set to "" to hide it.
+  video: {
+    youtubeId: "kZOvzZhiMvE",
+    caption: "The 60-second concept animation. Illustrative, not to scale or real timing.",
+  },
   // GitHub repo the updates feed and agent read from. Leave owner empty until the repo exists.
   github: {
     owner: "derek848",
@@ -29,6 +64,7 @@ export const site = {
 - The concept was first shared on LinkedIn and drew a lot of feedback from installers, engineers and EPC people. The main open questions are listed below.
 - Skeptical feedback is welcome. If someone raises a concern, acknowledge it honestly and point them to where they can add it (GitHub issues or discussions).
 - If asked about jobs and automation, be balanced: the goal people raised is safer, faster installs, and the debate is open.
+- Road to launch (current stage is "${launch.steps[launch.current].label}"): ${launch.steps.map((s) => s.label).join(" → ")}. Don't give dates for future stages.
 `,
 };
 
