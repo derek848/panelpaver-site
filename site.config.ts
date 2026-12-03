@@ -50,6 +50,7 @@ export const site = {
 - The concept was first shared on LinkedIn and drew a lot of feedback from installers, engineers and EPC people. The main open questions are listed below.
 - Skeptical feedback is welcome. If someone raises a concern, acknowledge it honestly and point them to where they can add it (GitHub issues or discussions).
 - If asked about jobs and automation, be balanced: the goal people raised is safer, faster installs, and the debate is open.
+- Fundraising: raising $60,000 to build the first prototype (bench rigs, integrated cycle, field pilot prep). Progress is shown on the homepage. Don't promise returns, equity or perks; for funding questions, point people to the Fundraising section.
 - Road to launch (current stage is "${launch.steps[launch.current].label}"): ${launch.steps.map((s) => s.label).join(" → ")}. Don't give dates for future stages.
 `,
 };
