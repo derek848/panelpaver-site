@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { site, repoUrl } from "@/site.config";
+import { site, repoUrl, contributors } from "@/site.config";
+import AgentChat from "@/components/AgentChat";
 import { getUpdates } from "@/lib/github";
 import { designQuestions } from "@/lib/design-questions";
 
@@ -31,9 +32,33 @@ export default async function Home() {
 
       <div className="btns">
         {repoUrl && <a className="btn primary" href={repoUrl}>Contribute on GitHub</a>}
-        <Link className={repoUrl ? "btn" : "btn primary"} href="/agent">Ask the agent</Link>
+        <a className={repoUrl ? "btn" : "btn primary"} href="#agent">Ask the agent</a>
         <Link className="btn" href="/updates">Latest updates</Link>
       </div>
+
+      {site.video.youtubeId && (
+        <figure className="video">
+          <div className="video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${site.video.youtubeId}?rel=0`}
+              title={`${site.name} concept video`}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          {site.video.caption && <figcaption>{site.video.caption}</figcaption>}
+        </figure>
+      )}
+
+      <section id="agent" className="agent-section">
+        <h2>Ask the agent</h2>
+        <p className="muted">
+          Questions about {site.name}, the codebase or how to contribute. Answers come from the project README and open issues.
+        </p>
+        <AgentChat />
+      </section>
 
       <h2>How it works</h2>
       <ol className="steps">
@@ -69,6 +94,25 @@ export default async function Home() {
           <div className="card" key={r.title}>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>Contributors</h2>
+      <p className="muted">The people shaping {site.name}, many of them from the LinkedIn discussion.</p>
+      <div className="cards four">
+        {contributors.map((c, i) => (
+          <div className={`card person${c.placeholder ? " open" : ""}`} key={`${c.name}-${i}`}>
+            <span className="avatar" aria-hidden="true">
+              {c.placeholder ? "+" : c.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+            </span>
+            <h3>{c.placeholder ? "Open seat" : c.name}</h3>
+            <p>{c.role}</p>
+            {c.linkedin ? (
+              <a href={c.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            ) : c.placeholder && repoUrl ? (
+              <a href={repoUrl}>Get involved</a>
+            ) : null}
           </div>
         ))}
       </div>
