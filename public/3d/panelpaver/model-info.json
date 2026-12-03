@@ -1,0 +1,65 @@
+{
+  "title": "PanelPaver website model",
+  "format": "glTF 2.0 binary",
+  "file": "panelpaver.glb",
+  "bytes": 3958492,
+  "sha256": "95014b1f2a0e5a0e1aed242154ac77c32b43f91c0232b476c5bd593899bed3fd",
+  "units": "meters",
+  "coordinate_system": "glTF Y-up",
+  "static_pose_seconds": 19,
+  "animations": 0,
+  "triangles": 540550,
+  "source_scene_sha256": "f83f239b246fa11e094f6235ee4c5f7972f7ebdbdc0bd519e88c981b7c44a6f9",
+  "required_extensions": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "viewer": "Google model-viewer 4.4.0",
+  "native_model_dimensions_m": [
+    5.999271869659424,
+    5.7536115646362305,
+    4.428978443145752
+  ],
+  "dimensions_note": "Concept scene bounds, not released engineering dimensions",
+  "source_scope": "Current approved PanelPaver terrain-response concept, robot only",
+  "optimization": [
+    "Removed scenery, tracker rows, cameras, lights and hidden obsolete parts",
+    "Frozen evaluated geometry and world transforms at source frame 457",
+    "Retained active module and outer upright modules in detail",
+    "Removed concealed conductors, label micro-detail, cables and glass skins inside upright stock",
+    "Combined static geometry into material batches",
+    "Converted procedural finishes to portable PBR values",
+    "Centered model, placed lowest tire point at ground level"
+  ],
+  "decoder": "Meshoptimizer 1.2, classic-script build",
+  "browser_verification": {
+    "engine": "Chromium 158",
+    "viewports_px": [
+      [
+        1280,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        740
+      ]
+    ],
+    "checks": [
+      "model load",
+      "drag orbit",
+      "wheel zoom",
+      "camera presets",
+      "rotation control",
+      "narrow-screen controls",
+      "load-error layout"
+    ],
+    "page_errors": 0,
+    "failed_requests": 0,
+    "external_requests": 0,
+    "note": "Mobile viewport emulation, not a physical-device test"
+  }
+}

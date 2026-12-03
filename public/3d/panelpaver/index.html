@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PanelPaver | Interactive 3D model</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;background:#edf2f3;color:#14272d}
+    .stage{position:relative;width:100%;height:100%;min-height:420px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#edf2f3 78%)}
+    model-viewer{display:block;width:100%;height:100%;min-height:420px;--progress-bar-color:#007c83;--progress-bar-height:3px;--poster-color:transparent}
+    .heading{position:absolute;top:28px;left:32px;pointer-events:none;z-index:2}.heading p{font-size:11px;letter-spacing:.16em;font-weight:700;color:#007c83;margin:0 0 8px}.heading h1{font-size:clamp(27px,3vw,42px);letter-spacing:-.04em;margin:0;font-weight:700}.heading .tag{font-size:13px;color:#52656b;margin:8px 0 0;letter-spacing:0;font-weight:400}
+    .toolbar{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:7px;padding:7px;background:#ffffffeb;border:1px solid #d4dfe1;border-radius:12px;box-shadow:0 4px 18px #14272d0d;max-width:calc(100% - 28px)}
+    button{font:600 13px Arial,Helvetica,sans-serif;border:1px solid transparent;border-radius:7px;padding:12px 15px;min-height:44px;cursor:pointer;background:transparent;color:#345058;white-space:nowrap}button:hover{background:#edf3f4}button[aria-pressed="true"]{color:white;background:#007c83}button:focus-visible{outline:3px solid #20bcbc;outline-offset:2px}.spin{border-color:#d7e2e4;margin-left:8px}
+    .hint{position:absolute;bottom:98px;left:50%;transform:translateX(-50%);margin:0;z-index:2;text-align:center;font-size:12px;line-height:1.4;color:#52656b;pointer-events:none;width:max-content;max-width:90%;padding:5px 10px;background:#ffffffdf;border-radius:8px}
+    #status{position:absolute;top:28px;right:32px;font-size:12px;color:#52656b;padding:8px 11px;background:#ffffffd9;border-radius:6px;z-index:2}.error{max-width:300px;color:#9b3928!important}.error a{color:inherit}
+    @media(max-width:600px){.heading{top:20px;left:20px}.heading .tag{max-width:230px;font-size:12px}.toolbar{bottom:18px;gap:3px;padding:5px}button{font-size:11px;padding:10px 9px}.spin{margin-left:2px}.hint{bottom:82px;font-size:11px}#status{top:auto;bottom:119px;right:50%;transform:translateX(50%);white-space:nowrap}.heading p{font-size:10px}}
+    @media(max-width:360px){.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 28px);gap:4px}.spin{margin-left:0}.hint{bottom:134px}#status{bottom:176px}}
+    #status.error{white-space:normal;width:min(300px,calc(100% - 40px))}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="PanelPaver interactive 3D product viewer">
+    <div class="heading"><p>UTILITY SOLAR INSTALLATION</p><h1>PanelPaver</h1><p class="tag">Explore the robot in 3D</p></div>
+    <model-viewer id="robot" poster="./poster.webp"
+      alt="PanelPaver solar installation robot with four large wheels, independent suspension, a braced gantry, battery enclosure, upright module pallet and one supported horizontal module"
+      camera-controls touch-action="pan-y"
+      camera-orbit="35deg 65deg 115%" camera-target="0m 2.1m 0m"
+      min-camera-orbit="auto 12deg 40%" max-camera-orbit="auto 105deg 200%"
+      field-of-view="30deg" environment-image="neutral" exposure="1.15"
+      shadow-intensity="0.7" shadow-softness="0.85"
+      interaction-prompt="none" loading="eager" reveal="auto">
+    </model-viewer>
+    <div id="status" role="status" aria-live="polite">Loading 3D model…</div>
+    <p class="hint">Drag to rotate. Scroll or pinch to zoom. Concept model.</p>
+    <nav class="toolbar" aria-label="Model views">
+      <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+      <button type="button" data-view="suspension" aria-pressed="false">Suspension</button>
+      <button type="button" data-view="handling" aria-pressed="false">Module handling</button>
+      <button type="button" class="spin" id="spin" aria-pressed="false">Rotate</button>
+    </nav>
+  </main>
+  <script type="module">
+    import {ModelViewerElement} from './vendor/model-viewer.min.js';
+    // The decoder is included locally. No API key or hosted 3D service is needed.
+    ModelViewerElement.meshoptDecoderLocation = new URL('./vendor/meshopt_decoder.js', import.meta.url).href;
+    const robot = document.querySelector('#robot');
+    const status = document.querySelector('#status');
+    const spin = document.querySelector('#spin');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const views = {
+      overview: {orbit:'35deg 65deg 115%', target:'0m 2.1m 0m'},
+      suspension: {orbit:'40deg 75deg 8.2m', target:'1.7m 1m 2.1m'},
+      handling: {orbit:'35deg 52deg 10m', target:'0m 3.1m 0m'}
+    };
+    robot.addEventListener('progress', e => {
+      if(e.detail.totalProgress < 1) status.textContent = `Loading 3D model ${Math.round(e.detail.totalProgress * 100)}%`;
+    });
+    robot.addEventListener('load', () => {
+      status.hidden = true;
+      document.documentElement.dataset.modelLoaded = 'true';
+    });
+    robot.addEventListener('error', () => {
+      status.className='error';status.hidden=false;
+      status.textContent='The 3D view could not load. Try reloading this page or opening it in a current browser.';
+      document.documentElement.dataset.modelLoaded='error';
+    });
+    for (const button of document.querySelectorAll('[data-view]')) {
+      button.addEventListener('click', () => {
+        const view=views[button.dataset.view];robot.cameraOrbit=view.orbit;robot.cameraTarget=view.target;
+        robot.autoRotate=false;spin.setAttribute('aria-pressed','false');
+        document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        if(reducedMotion) robot.jumpCameraToGoal();
+      });
+    }
+    spin.addEventListener('click', () => {robot.autoRotate=!robot.autoRotate;spin.setAttribute('aria-pressed',String(robot.autoRotate));});
+    robot.src = new URL('./panelpaver.glb', import.meta.url).href;
+  </script>
+</body>
+</html>
