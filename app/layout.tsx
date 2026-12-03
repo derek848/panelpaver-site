@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="brand">{site.name}</Link>
             <nav>
               <Link href="/updates">Updates</Link>
+              <Link href="/#model">3D</Link>
               <Link href="/#deck">Deck</Link>
               <Link href="/#agent">Ask the agent</Link>
               {repoUrl && <a href={repoUrl}>GitHub</a>}

@@ -69,6 +69,18 @@ export default async function Home() {
         </figure>
       )}
 
+      <section id="model" className="model-section">
+        <h2>Explore the robot in 3D</h2>
+        <p className="muted">Drag to rotate, scroll or pinch to zoom, and jump to the suspension or module-handling views. Concept model, not engineering CAD.</p>
+        <iframe
+          className="model-frame"
+          src="/3d/panelpaver/index.html"
+          title="Explore the PanelPaver robot in 3D"
+          loading="lazy"
+          allow="fullscreen"
+        />
+      </section>
+
       <Fundraising />
 
       <section id="agent" className="agent-section">
