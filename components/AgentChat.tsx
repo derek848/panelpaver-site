@@ -1,21 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { agents, type AgentId } from "@/lib/agents";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const SUGGESTIONS = [
-  "What is PanelPaver?",
-  "How would it handle uneven terrain?",
-  "Who fastens and wires the modules?",
-  "How can I contribute?",
-];
+const emptyHistory = () =>
+  Object.fromEntries(agents.map((a) => [a.id, [] as Msg[]])) as Record<AgentId, Msg[]>;
 
 export default function AgentChat() {
-  const [messages, setMessages] = useState<Msg[]>([]);
+  const [active, setActive] = useState<AgentId>("general");
+  const [history, setHistory] = useState<Record<AgentId, Msg[]>>(emptyHistory);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
+
+  const agent = agents.find((a) => a.id === active)!;
+  const messages = history[active];
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
@@ -24,8 +25,10 @@ export default function AgentChat() {
   async function send(text: string) {
     const content = text.trim();
     if (!content || busy) return;
-    const next: Msg[] = [...messages, { role: "user", content }];
-    setMessages([...next, { role: "assistant", content: "" }]);
+    const id = active;
+    const next: Msg[] = [...history[id], { role: "user", content }];
+    const set = (msgs: Msg[]) => setHistory((h) => ({ ...h, [id]: msgs }));
+    set([...next, { role: "assistant", content: "" }]);
     setInput("");
     setBusy(true);
 
@@ -33,7 +36,7 @@ export default function AgentChat() {
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
+        body: JSON.stringify({ agent: id, messages: next }),
       });
       if (!res.ok || !res.body) throw new Error(await res.text());
 
@@ -44,11 +47,11 @@ export default function AgentChat() {
         const { done, value } = await reader.read();
         if (done) break;
         reply += decoder.decode(value, { stream: true });
-        setMessages([...next, { role: "assistant", content: reply }]);
+        set([...next, { role: "assistant", content: reply }]);
       }
     } catch (err) {
       const msg = err instanceof Error && err.message ? err.message : "Something went wrong.";
-      setMessages([...next, { role: "assistant", content: msg }]);
+      set([...next, { role: "assistant", content: msg }]);
     } finally {
       setBusy(false);
     }
@@ -56,13 +59,30 @@ export default function AgentChat() {
 
   return (
     <div className="chat">
-      <div className="chat-log" ref={logRef}>
+      <div className="agent-tabs" role="tablist" aria-label="Choose an agent">
+        {agents.map((a) => (
+          <button
+            key={a.id}
+            role="tab"
+            aria-selected={a.id === active}
+            className={a.id === active ? "on" : ""}
+            disabled={busy && a.id !== active}
+            onClick={() => setActive(a.id)}
+          >
+            {a.label}
+          </button>
+        ))}
+      </div>
+      <div className="chat-log" ref={logRef} role="tabpanel">
         {messages.length === 0 ? (
-          <div className="suggest">
-            {SUGGESTIONS.map((s) => (
-              <button key={s} onClick={() => send(s)}>{s}</button>
-            ))}
-          </div>
+          <>
+            <p className="agent-blurb">{agent.blurb}</p>
+            <div className="suggest">
+              {agent.suggestions.map((s) => (
+                <button key={s} onClick={() => send(s)}>{s}</button>
+              ))}
+            </div>
+          </>
         ) : (
           messages.map((m, i) => (
             <div key={i} className={`msg ${m.role}`}>{m.content || "…"}</div>
@@ -79,7 +99,7 @@ export default function AgentChat() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about the project…"
+          placeholder={agent.placeholder}
           aria-label="Message"
           maxLength={4000}
         />
