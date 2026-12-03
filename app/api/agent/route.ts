@@ -9,7 +9,7 @@ import { agentById, type AgentDef } from "@/lib/agents";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 4000;
 
@@ -71,13 +71,19 @@ export async function POST(req: Request) {
   }
 
   const client = new Anthropic();
-  const stream = await client.messages.create({
-    model: MODEL,
-    max_tokens: agent.maxTokens,
-    system: await systemPrompt(agent),
-    messages,
-    stream: true,
-  });
+  let stream;
+  try {
+    stream = await client.messages.create({
+      model: MODEL,
+      max_tokens: agent.maxTokens,
+      system: await systemPrompt(agent),
+      messages,
+      stream: true,
+    });
+  } catch (err) {
+    console.error("Agent request failed:", err);
+    return new Response("The agent is unavailable right now. Please try again later.", { status: 502 });
+  }
 
   const encoder = new TextEncoder();
   const body = new ReadableStream({
