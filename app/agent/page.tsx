@@ -1,17 +1,6 @@
-import type { Metadata } from "next";
-import AgentChat from "@/components/AgentChat";
-import { site } from "@/site.config";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Ask the agent" };
-
+// The agent now lives on the homepage. Keep old /agent links working.
 export default function AgentPage() {
-  return (
-    <>
-      <h1>Ask the agent</h1>
-      <p className="lede">
-        Questions about {site.name}, the codebase or how to contribute. Answers come from the project README and open issues.
-      </p>
-      <AgentChat />
-    </>
-  );
+  redirect("/#agent");
 }
