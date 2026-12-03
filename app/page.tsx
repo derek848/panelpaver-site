@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { site, repoUrl, contributors } from "@/site.config";
+import { site, repoUrl } from "@/site.config";
+import { contributors, contributorGroups } from "@/lib/contributors";
 import AgentChat from "@/components/AgentChat";
 import { bom, bomSystems } from "@/lib/bom";
 import { getUpdates } from "@/lib/github";
@@ -20,6 +21,18 @@ const ROLES = [
   { title: "Field crews & EPCs", text: "Real site conditions, racking quirks and what actually slows installs down." },
   { title: "Economics", text: "Install costs, ROI models and where automation pays off." },
 ];
+
+function initials(name: string) {
+  return name
+    .split(/[(,]/)[0]
+    .trim()
+    .split(/\s+/)
+    .map((w) => w[0])
+    .filter((ch) => /[A-Za-z]/.test(ch))
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
 
 export default async function Home() {
   const updates = await getUpdates(5);
@@ -134,23 +147,44 @@ export default async function Home() {
       </div>
 
       <h2>Contributors</h2>
-      <p className="muted">The people shaping {site.name}, many of them from the LinkedIn discussion.</p>
-      <div className="cards four">
-        {contributors.map((c, i) => (
-          <div className={`card person${c.placeholder ? " open" : ""}`} key={`${c.name}-${i}`}>
-            <span className="avatar" aria-hidden="true">
-              {c.placeholder ? "+" : c.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
-            </span>
-            <h3>{c.placeholder ? "Open seat" : c.name}</h3>
-            <p>{c.role}</p>
-            {c.linkedin ? (
-              <a href={c.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            ) : c.placeholder && repoUrl ? (
-              <a href={repoUrl}>Get involved</a>
-            ) : null}
+      <p className="muted">
+        The people shaping {site.name}, most of them from the LinkedIn discussion on the concept post.
+        {repoUrl && <> Want to be on this list? <a href={repoUrl}>Get involved on GitHub</a>.</>}
+      </p>
+      {contributorGroups.map((g) => {
+        const people = contributors.filter((c) => c.type === g.type);
+        if (!people.length) return null;
+        return (
+          <div key={g.type} className="people-group">
+            {g.type !== "Founder" && (
+              <h3 className="group-title">
+                {g.title} <span className="count">{people.length}</span>
+                {g.blurb && <span className="group-blurb">{g.blurb}</span>}
+              </h3>
+            )}
+            <div className="cards people">
+              {people.map((c) => (
+                <div className="card person" key={c.name}>
+                  <div className="person-head">
+                    <span className="avatar" aria-hidden="true">{initials(c.name)}</span>
+                    <div>
+                      <h3>
+                        {c.linkedin ? (
+                          <a href={c.linkedin} target="_blank" rel="noopener noreferrer">{c.name}</a>
+                        ) : (
+                          c.name
+                        )}
+                      </h3>
+                      {c.headline && <div className="headline">{c.headline}</div>}
+                    </div>
+                  </div>
+                  <p>{c.contribution}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
+        );
+      })}
 
       <h2>Recent activity</h2>
       {updates.length ? (
